@@ -34,11 +34,7 @@ load it, split it and fit a model. It runs on your own computer, on Windows, mac
 - **Optional AI** with your own key (up to three saved connections)
 - Light and dark mode
 
-![Visualise step](docs/visualise.png)
 
-| Suggest and export | Dark mode |
-|---|---|
-| ![Suggest and export](docs/suggest.png) | ![Dark mode](docs/dark-mode.png) |
 
 ## Get started
 
