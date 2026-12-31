@@ -4,19 +4,18 @@ ManKes is a Windows desktop app that cleans a dataset, converts it for the algor
 
 ## Download for Windows
 
-**Latest published GitHub release: v1.0.0**
+**Latest published GitHub release: v1.0.1**
 
-- **[Download ManKes Setup MINI AND VER 1.0.0](https://github.com/dadimanohar/Mankes/releases/latest/download/ManKes-Setup.exe)**
-- [Download the portable Windows MED VER 1.0.1](https://github.com/dadimanohar/Mankes/releases/latest/download/ManKes-windows.zip)
+- **[Download ManKes v1.0.1 for Windows](https://github.com/dadimanohar/Mankes/releases/latest/download/ManKes-1.0.1-Setup.exe)**
 
-A newer installer named `ManKes-1.0.1-Setup.exe` has been supplied for testing, but it must be published as a v1.0.1 release before it can be linked as the official latest GitHub download. No separate Python installation is required for the published installer.
+No separate Python installation is required. The installer is a Windows executable and includes the application and its dependencies.
 
-1. Download `ManKes-Setup.exe`.
+1. Download `ManKes-1.0.1-Setup.exe`.
 2. Run the installer. If Windows displays a security prompt, verify that the file was downloaded from this repository before continuing.
 3. Follow the setup instructions.
 4. Open **ManKes** from the Start menu or desktop shortcut.
 
-For the portable version, extract `ManKes-windows.zip` and run `ManKes.exe` from the extracted folder.
+SHA-256: `93da2cb666f4a86a69b400ced53763daa917d4e8e0e29d6d7a795d74ccff0de6`
 
 ## Contributors
 
@@ -29,9 +28,9 @@ See [CONTRIBUTORS.md](CONTRIBUTORS.md).
 
 Double-click `build.bat` on Windows (Python 3.11+ is required for building). The build outputs are:
 
-- `dist\\ManKes\\ManKes.exe`
-- `dist\\ManKes-windows.zip`
-- `dist\\ManKes-Setup.exe` (when Inno Setup 6 is installed)
+- `dist\ManKes\ManKes.exe`
+- `dist\ManKes-windows.zip`
+- `dist\ManKes-Setup.exe` (when Inno Setup 6 is installed)
 
 Pushing a version tag such as `v1.0.1` starts the GitHub Actions workflow, which runs the engine tests, builds the Windows application, and publishes the installer and portable ZIP to the GitHub release.
 
