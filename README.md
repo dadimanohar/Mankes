@@ -17,6 +17,10 @@ No separate Python installation is required. The installer is a Windows executab
 
 SHA-256: `93da2cb666f4a86a69b400ced53763daa917d4e8e0e29d6d7a795d74ccff0de6`
 
+### Previous version
+
+- **[Download ManKes v1.0.0 for Windows](https://github.com/dadimanohar/Mankes/releases/download/v1.0.1/ManKes-Setup.exe)**
+
 ## Contributors
 
 - [Dadi Manohar Naidu](https://github.com/dadimanohar)
