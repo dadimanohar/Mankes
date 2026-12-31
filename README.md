@@ -6,8 +6,8 @@ ManKes is a Windows desktop app that cleans a dataset, converts it for the algor
 
 **Latest published GitHub release: v1.0.0**
 
-- **[Download ManKes Setup (published release)](https://github.com/dadimanohar/Mankes/releases/latest/download/ManKes-Setup.exe)**
-- [Download the portable Windows version (ZIP)](https://github.com/dadimanohar/Mankes/releases/latest/download/ManKes-windows.zip)
+- **[Download ManKes Setup MINI AND VER 1.0.0](https://github.com/dadimanohar/Mankes/releases/latest/download/ManKes-Setup.exe)**
+- [Download the portable Windows MED VER 1.0.1](https://github.com/dadimanohar/Mankes/releases/latest/download/ManKes-windows.zip)
 
 A newer installer named `ManKes-1.0.1-Setup.exe` has been supplied for testing, but it must be published as a v1.0.1 release before it can be linked as the official latest GitHub download. No separate Python installation is required for the published installer.
 
