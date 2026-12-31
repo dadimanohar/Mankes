@@ -19,9 +19,9 @@ load it, split it and fit a model. It runs on your own computer, on Windows, mac
 
 ## Watch how to use it
 
-[![Watch: how to use ManKes](docs/video-cover.png)](docs/mankes-how-to-use.mp4)
+[**Watch the 2½-minute ManKes demo video**](mankes-how-to-use.mp4)
 
-*2½ minutes, captions only, no sound.*
+*Captions only, no sound.*
 
 ## Features
 
