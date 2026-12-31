@@ -1,0 +1,85 @@
+name: Build Windows installer
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  installer:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install build dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements-build.txt
+
+      - name: Run engine tests
+        run: python tests/test_engine.py
+
+      - name: Build ManKes.exe
+        run: pyinstaller --noconfirm --clean mankes.spec
+
+      - name: Package portable zip
+        shell: pwsh
+        run: Compress-Archive -Force -Path dist/ManKes/* -DestinationPath dist/ManKes-windows.zip
+
+      - name: Install Inno Setup 6
+        shell: pwsh
+        run: |
+          $setup = Join-Path $env:TEMP "innosetup-6.7.4.exe"
+          Invoke-WebRequest -Uri "https://github.com/jrsoftware/issrc/releases/download/is-6_7_4/innosetup-6.7.4.exe" -OutFile $setup
+          Start-Process -FilePath $setup -ArgumentList "/VERYSILENT","/SUPPRESSMSGBOXES","/NORESTART","/SP-" -Wait
+          $iscc = Join-Path ${env:ProgramFiles(x86)} "Inno Setup 6\ISCC.exe"
+          if (-not (Test-Path $iscc)) { throw "Inno Setup compiler not found at $iscc" }
+
+      - name: Build ManKes-Setup.exe
+        shell: pwsh
+        run: |
+          $iscc = Join-Path ${env:ProgramFiles(x86)} "Inno Setup 6\ISCC.exe"
+          & $iscc "installer/mankes.iss"
+          if (-not (Test-Path "dist/ManKes-Setup.exe")) { throw "Installer was not created" }
+          Get-Item dist/ManKes-Setup.exe, dist/ManKes-windows.zip | Format-List Name, Length
+
+      - name: Publish release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $PSNativeCommandUseErrorActionPreference = $false
+          $ErrorActionPreference = "Continue"
+          $tag = "v1.0.0"
+          if ("${{ github.ref }}".StartsWith("refs/tags/v")) { $tag = "${{ github.ref_name }}" }
+          $hash = (Get-FileHash dist/ManKes-Setup.exe -Algorithm SHA256).Hash
+          $notes = @(
+            "Windows installer for ManKes $tag.",
+            "",
+            "Download **ManKes-Setup.exe**, run it, and open ManKes from the Start menu or the desktop shortcut. Python is not required.",
+            "",
+            "ManKes-windows.zip is the same build as a portable folder (no installer).",
+            "",
+            "SHA-256 of ManKes-Setup.exe: $hash",
+            "",
+            "Contributors: [@dadimanohar](https://github.com/dadimanohar) and [@Keshava-369](https://github.com/Keshava-369)."
+          ) -join "`n"
+          Set-Content -Path release-notes.md -Value $notes -Encoding utf8
+          gh release view $tag --repo "${{ github.repository }}"
+          if ($LASTEXITCODE -eq 0) {
+            gh release upload $tag dist/ManKes-Setup.exe dist/ManKes-windows.zip --repo "${{ github.repository }}" --clobber
+          } else {
+            gh release create $tag dist/ManKes-Setup.exe dist/ManKes-windows.zip --repo "${{ github.repository }}" --title "ManKes $tag" --notes-file release-notes.md --latest
+          }
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
