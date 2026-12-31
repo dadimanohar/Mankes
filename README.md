@@ -1,3 +1,6 @@
+
+
+
 # ManKes
 
 ManKes is a Windows desktop app that cleans a dataset, converts it for the algorithm you choose, scores data quality before and after, and suggests suitable algorithms. Bring your own AI key (any OpenAI-compatible API or Anthropic).
@@ -11,6 +14,10 @@ ManKes is a Windows desktop app that cleans a dataset, converts it for the algor
 ### Previous version
 
 - **[Download ManKes v1.0.0 for Windows](https://github.com/dadimanohar/Mankes/releases/download/v1.0.1/ManKes-Setup.exe)**
+
+
+https://github.com/user-attachments/assets/75f24b9e-e16b-4346-ab12-c526eff07ab2
+
 
 # ManKes 1.0.1
 
