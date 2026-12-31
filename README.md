@@ -17,11 +17,7 @@ ManKes is a Windows desktop app that cleans a dataset, converts it for the algor
 **Data in. Train-ready out.** ManKes cleans and preprocesses a dataset so that in machine learning you only
 load it, split it and fit a model. It runs on your own computer, on Windows, macOS and Linux.
 
-## Watch how to use it
 
-[**Watch the 2½-minute ManKes demo video**](mankes-how-to-use.mp4)
-
-*Captions only, no sound.*
 
 ## Features
 
