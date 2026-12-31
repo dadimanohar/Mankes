@@ -1,17 +1,22 @@
 # ManKes
 
-Windows desktop app that cleans a dataset, converts it for the algorithm you chose, scores data quality before and after, and suggests the best algorithm. Bring your own AI key (any OpenAI-compatible API or Anthropic).
+ManKes is a Windows desktop app that cleans a dataset, converts it for the algorithm you choose, scores data quality before and after, and suggests suitable algorithms. Bring your own AI key (any OpenAI-compatible API or Anthropic).
 
 ## Download for Windows
 
-No Python install needed.
+**Latest version: v1.0.1**
 
-**[Download ManKes Setup 1.0.0](https://github.com/dadimanohar/Mankes/releases/latest/download/ManKes-Setup.exe)**
+- **[Download ManKes for Windows (Installer)](https://github.com/dadimanohar/Mankes/releases/latest/download/ManKes-Setup.exe)**
+- [Download the portable Windows version (ZIP)](https://github.com/dadimanohar/Mankes/releases/latest/download/ManKes-windows.zip)
 
-1. Run `ManKes-Setup.exe`.
-2. Open **ManKes** from the Start menu or the desktop shortcut.
+No separate Python installation is required.
 
-Portable copy (unzip and run `ManKes.exe`, no installer): [ManKes-windows.zip](https://github.com/dadimanohar/Mankes/releases/latest/download/ManKes-windows.zip)
+1. Download `ManKes-Setup.exe`.
+2. Run the installer. If Windows displays a security prompt, verify that the file was downloaded from this repository before continuing.
+3. Follow the setup instructions.
+4. Open **ManKes** from the Start menu or desktop shortcut.
+
+For the portable version, extract `ManKes-windows.zip` and run `ManKes.exe` from the extracted folder.
 
 ## Contributors
 
@@ -20,19 +25,19 @@ Portable copy (unzip and run `ManKes.exe`, no installer): [ManKes-windows.zip](h
 
 See [CONTRIBUTORS.md](CONTRIBUTORS.md).
 
-## Build the .exe (Windows)
+## Build the Windows application from source
 
-Double-click `build.bat` (needs Python 3.11+). Output:
+Double-click `build.bat` on Windows (Python 3.11+ is required for building). The build outputs are:
 
-- `dist\ManKes\ManKes.exe`
-- `dist\ManKes-windows.zip`
-- `dist\ManKes-Setup.exe` if [Inno Setup 6](https://jrsoftware.org/isdl.php) is installed
+- `dist\\ManKes\\ManKes.exe`
+- `dist\\ManKes-windows.zip`
+- `dist\\ManKes-Setup.exe` (when Inno Setup 6 is installed)
 
-Pushing a `v*` tag (or running the **Build Windows installer** workflow) builds the same installer on GitHub and attaches it to the release.
+Pushing a version tag such as `v1.0.1` starts the GitHub Actions workflow, which runs the engine tests, builds the Windows application, and publishes the installer and portable ZIP to the GitHub release.
 
 ## Run from source
 
-```
+```bash
 pip install -r requirements.txt
 python main.py
 ```
@@ -40,13 +45,17 @@ python main.py
 ## How it works
 
 1. Load data (CSV/TSV/Excel/Parquet/JSON, up to 1 GB).
-2. Choose task, target and algorithm.
-3. Clean: the AI proposes steps, you tick the ones you approve, Python runs them locally, then re-checks.
-4. Prepare: dates, text and categories become numbers suited to the algorithm; scaling where needed.
-5. Results: quality before/after, charts, algorithm shortlist, summary. Export cleaned CSV, model-ready CSV, a replayable pipeline (`prepare_pipeline.pkl`), a change log and an HTML report.
+2. Choose the task, target and algorithm.
+3. Clean: the AI proposes steps; you approve the ones you want, and Python runs them locally before checking the data again.
+4. Prepare: dates, text and categories are converted into values suited to the selected algorithm, with scaling where needed.
+5. Review results: compare data quality before and after, view charts and an algorithm shortlist, and export the cleaned CSV, model-ready CSV, replayable pipeline (`prepare_pipeline.pkl`), change log and HTML report.
 
-The AI never receives your dataset: only column names, types and statistics (sample values only if you opt in). It can only choose from a fixed list of operations; it cannot run code.
+The AI does not receive your dataset. It receives column names, types and statistics (sample values only if you opt in). It can choose only from a fixed list of operations and cannot run code.
 
 Try it with `sample_data/sample_house_prices.csv` (Regression, target `price`).
 
-Tests: `python tests/test_engine.py`
+Run tests with:
+
+```bash
+python tests/test_engine.py
+```
